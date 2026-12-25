@@ -13,6 +13,10 @@ import { readFileSync, writeSync } from "node:fs";
 // In state 2 the collapsed single space is emitted only if more
 // content arrives before the newline, which trims trailing
 // whitespace for free; leading whitespace never leaves state 0.
+if (process.argv[2] === undefined) {
+  writeSync(2, "usage: node main.ts <input.txt>\n");
+  process.exit(2);
+}
 const buf = readFileSync(process.argv[2]);
 const a = new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
 const n = a.length;
